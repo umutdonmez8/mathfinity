@@ -1,0 +1,28 @@
+/* Squared-notebook look shared with the app. */
+:root {
+  --paper: #f4f6fa; --card: #ffffff; --fg: #172036; --muted: #5a6479;
+  --line: #dde2ec; --grid: rgba(43, 76, 180, .08); --ink: #2340b8;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0f131d; --card: #171e2d; --fg: #e7ebf4; --muted: #99a2b6;
+          --line: #263048; --grid: rgba(143, 166, 255, .07); --ink: #8ea5ff; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--fg); background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  padding: 32px max(16px, env(safe-area-inset-left)) 64px max(16px, env(safe-area-inset-right));
+}
+main { max-width: 720px; margin: 0 auto; background: var(--card); border: 1px solid var(--line);
+       border-radius: 18px; padding: 28px clamp(18px, 5vw, 44px); }
+h1 { font: 800 34px/1.15 ui-rounded, -apple-system, system-ui, sans-serif; margin: 8px 0 4px; }
+h2 { font: 700 19px/1.3 ui-rounded, -apple-system, system-ui, sans-serif; margin: 28px 0 6px; }
+p, li, dd { max-width: 66ch; }
+a { color: var(--ink); }
+.meta, .lang { color: var(--muted); font-size: 14px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+dt { font-weight: 650; margin-top: 16px; }
+dd { margin: 4px 0 0; color: var(--muted); }
